@@ -1,166 +1,169 @@
- <!-- A SIMPLE SNAKE GAME MADE BY HTML AND CSS BY Puneet Singh -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+	<meta name="theme-color" content="#190B13">
+	<meta name="description" content="A love written in rose — a private digital letter of reassurance and affection.">
+	<title>Rish, My Love</title>
+	<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+	<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+	<link rel="stylesheet" href="css/style.css">
+	<link rel="stylesheet" href="css/animations.css">
+	<link rel="stylesheet" href="css/components.css">
+	<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+	<div class="loader" aria-live="polite"><div class="loader-mark"><span></span></div><p>Preparing something lovely</p></div>
+	<div class="ambient-backdrop" aria-hidden="true">
+		<span class="ambient-orb ambient-orb-one"></span>
+		<span class="ambient-orb ambient-orb-two"></span>
+		<span class="ambient-orb ambient-orb-three"></span>
+	</div>
+	<div class="cursor-dot" aria-hidden="true"></div>
+	<div class="cursor-ring" aria-hidden="true"></div>
+	<div class="progress-bar" aria-hidden="true"><span></span></div>
 
- <!DOCTYPE html>
- <html>
- <head>
-   <title>Snake Game</title>
-   <link rel="icon" href=Favicon.ico>
-   <link rel="stylesheet" href="Game.css"
- </head>
- <body>
+	<header class="floating-nav" aria-label="Primary navigation">
+		<button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+		<nav class="nav-links">
+			<a href="#entrance" class="active"><span>01</span> Entrance</a>
+			<a href="#introduction"><span>02</span> Introduction</a>
+			<a href="#letter"><span>03</span> Letter</a>
+			<a href="#reassurance"><span>04</span> Reassurance</a>
+			<a href="#appreciation"><span>05</span> Appreciation</a>
+			<a href="#universe"><span>06</span> Universe</a>
+			<a href="#open-when"><span>07</span> Open when</a>
+			<a href="#promise"><span>08</span> Promise</a>
+		</nav>
+	</header>
+	<button class="sound-toggle" type="button" aria-label="Enable soothing music" aria-pressed="false"><i data-lucide="volume-x"></i></button>
+	<button class="back-to-top" type="button" aria-label="Back to top"><i data-lucide="arrow-up"></i></button>
+	<button class="personal-letter-close" type="button" aria-label="Close personal letter">
+		<i data-lucide="x"></i>
+	</button>
 
- 
- <a href="index.html"/button here>
- <button title="Restart">Restart</button>
-</a>
+	<main>
+		<section id="entrance" class="entrance" data-section="Entrance">
+			<canvas class="petal-canvas" aria-hidden="true"></canvas>
+			<div class="entrance-orbit orbit-one" aria-hidden="true"></div><div class="entrance-orbit orbit-two" aria-hidden="true"></div>
+			<div class="entrance-content">
+				<p class="eyebrow gold-line">Made only for you, Rish</p>
+				<h1>Something beautiful has been waiting for you.</h1>
+				<button class="enter-button" type="button"><span>Enter your little universe</span><i data-lucide="heart"></i></button>
+			</div>
+		</section>
 
- 
- <canvas width="400" height="400" id="game"></canvas>
- <script>
- var canvas = document.getElementById('game');
- var context = canvas.getContext('2d');
- 
- var grid = 16;
- var count = 5;
-   
- var snake = {
-   x: 160,
-   y: 160,
-   
-   // snake velocity. moves one grid length every frame in either the x or y direction
-   dx: grid,
-   dy: 0,
-   
-   // keep track of all grids the snake body occupies
-   cells: [],
-   
-   // length of the snake. grows when eating an apple
-   maxCells: 1
- };
- var apple = {
-   x: 320,
-   y: 320
- };
- 
- // get random whole numbers in a specific range
- function getRandomInt(min, max) {
-   return Math.floor(Math.random() * (max - min)) + min;
- }
- 
- // game loop
- function loop() {
-   requestAnimationFrame(loop);
- 
-   // slow game loop to 20 fps instead of 60 (60/15 = 4)
-   if (++count < 4) {
-     return;
-   }
- 
-   count = 0;
-   context.clearRect(0,0,canvas.width,canvas.height);
- 
-   // move snake by it's velocity
-   snake.x += snake.dx;
-   snake.y += snake.dy;
- 
-   // wrap snake position horizontally on edge of screen
-   if (snake.x < 0) {
-     snake.x = canvas.width - grid;
-   }
-   else if (snake.x >= canvas.width) {
-     snake.x = 0;
-   }
-   
-   // wrap snake position vertically on edge of screen
-   if (snake.y < 0) {
-     snake.y = canvas.height - grid;
-   }
-   else if (snake.y >= canvas.height) {
-     snake.y = 0;
-   }
- 
-   // keep track of where snake has been. front of the array is always the head
-   snake.cells.unshift({x: snake.x, y: snake.y});
- 
-   // remove cells as we move away from them
-   if (snake.cells.length > snake.maxCells) {
-     snake.cells.pop();
-   }
- 
-   // draw apple
-   context.fillStyle = 'black';
-   context.fillRect(apple.x, apple.y, grid-1, grid-1);
- 
-   // draw snake one cell at a time
-   context.fillStyle = 'white';
-   snake.cells.forEach(function(cell, index) {
-     
-     // drawing 1 px smaller than the grid creates a grid effect in the snake body so you can see how long it is
-     context.fillRect(cell.x, cell.y, grid-1, grid-1);  
- 
-     // snake ate apple
-     if (cell.x === apple.x && cell.y === apple.y) {
-       snake.maxCells++;
- 
-       // canvas is 400x400 which is 25x25 grids 
-       apple.x = getRandomInt(0, 25) * grid;
-       apple.y = getRandomInt(0, 25) * grid;
-     }
- 
-     // check collision with all cells after this one (modified bubble sort)
-     for (var i = index + 1; i < snake.cells.length; i++) {
-       
-       // snake occupies same space as a body part. reset game
-       if (cell.x === snake.cells[i].x && cell.y === snake.cells[i].y) {
-         snake.x = 160;
-         snake.y = 160;
-         snake.cells = [];
-         snake.maxCells = 1;
-         snake.dx = grid;
-         snake.dy = 0;
- 
-         apple.x = getRandomInt(0, 25) * grid;
-         apple.y = getRandomInt(0, 25) * grid;
-       }
-     }
-   });
- }
- 
- // listen to keyboard events to move the snake
- document.addEventListener('keydown', function(e) {
-   // prevent snake from backtracking on itself by checking that it's 
-   // not already moving on the same axis (pressing left while moving
-   // left won't do anything, and pressing right while moving left
-   // shouldn't let you collide with your own body)
-   
-   // left arrow key
-   if (e.which === 37 && snake.dx === 0) {
-     snake.dx = -grid;
-     snake.dy = 0;
-   }
-   // up arrow key
-   else if (e.which === 38 && snake.dy === 0) {
-     snake.dy = -grid;
-     snake.dx = 0;
-   }
-   // right arrow key
-   else if (e.which === 39 && snake.dx === 0) {
-     snake.dx = grid;
-     snake.dy = 0;
-   }
-   // down arrow key
-   else if (e.which === 40 && snake.dy === 0) {
-     snake.dy = grid;
-     snake.dx = 0;
-   }
- });
- 
- // start the game
- requestAnimationFrame(loop);
- </script>
- <br>
- <font color=#fff  size=5 >
- <p><b>Hope you liked the game. <i>Thank You!</i></b></p>
- </font>
- </body>
- </html>
+		<section id="introduction" class="introduction section-pad" data-section="Introduction">
+			<div class="section-number">02</div>
+			<div class="intro-layout reveal">
+				<p class="eyebrow">A little something for someone special</p>
+				<h2>Because sometimes, words deserve their own little <em>space.</em></h2>
+				<div class="intro-copy"><span class="vertical-line"></span><p>You make my life so much better, my love. Read slowly. There is no hurry here.</p></div>
+			</div>
+			<a class="scroll-cue" href="#letter" aria-label="Scroll to the personal letter"><span>Continue</span><i data-lucide="arrow-down"></i></a>
+		</section>
+
+		<section id="letter" class="letter-section section-pad" data-section="Letter">
+			<div class="section-number">03</div>
+			<div class="letter-stage reveal">
+				<div class="sealed-letter" role="button" tabindex="0" aria-label="Open the personal letter" aria-expanded="false">
+					<div class="envelope-back"><div class="envelope-flap"></div></div>
+					<div class="wax-seal"><span>♡</span></div>
+					<div class="letter-paper">
+						<p class="letter-kicker">FOR RISH</p><h3>My dearest Rish,</h3>
+						<div class="letter-text">
+							<p>There are parts of you that feel too easy to overlook: the kindness you offer without thinking, the strength hidden inside your quiet moments, and the way you keep becoming more fully yourself. No matter how many flaws you point out in yourself, I will never love you any less.</p>
+							<p>I hope you always remember that you are worthy before you do anything, before you achieve anything, and before anyone else decides what you are worth. To me, you're perfect just as you are. I'll always be your biggest fan, and I'll always be here for you.</p>
+							<p>You deserve patience on the days that feel heavy and softness in the moments that ask too much. You never have to earn affection by changing yourself. I believe things will get better, and I'll be here with you along the way. I can't wait to see you smile again. I hope you're smiling right now, my baby. Even when it feels like nobody is by your side, remember that I'm here, and I love you more than words can say.</p>
+						</div>
+						<p class="signature">With all my love, <span>Kabir</span></p>
+					</div>
+				</div>
+				<button class="replay-letter text-button" type="button"><i data-lucide="rotate-ccw"></i> Replay letter</button>
+			</div>
+		</section>
+
+		<section id="reassurance" class="reassurance section-pad" data-section="Reassurance">
+			<div class="silk silk-one" aria-hidden="true"></div>
+			<div class="section-heading reveal"><p class="eyebrow">The reassurance room</p><h2>A quiet place for every part of you.</h2></div>
+			<div class="reassurance-grid">
+				<article class="reassurance-card reveal" tabindex="0"><div class="card-symbol"><i data-lucide="sparkles"></i></div><p class="card-index">01</p><h3>Your worth</h3><div class="card-answer"><p>Your worth was never a number, a comparison, or a standard set by someone else. It is inherent in who you are. You are amazing, Rish! I love you so much, my little angel!</p></div><button type="button">Read quietly <i data-lucide="plus"></i></button></article>
+				<article class="reassurance-card reveal" tabindex="0"><div class="card-symbol"><i data-lucide="flower-2"></i></div><p class="card-index">02</p><h3>Your uniqueness</h3><div class="card-answer"><p>You do not need to resemble anyone else to be remarkable. The details that make you feel unlike the rest are worthy of care. You are one of a kind, Rish! You have always stood out, and you always will.</p></div><button type="button">Read quietly <i data-lucide="plus"></i></button></article>
+				<article class="reassurance-card reveal" tabindex="0"><div class="card-symbol"><i data-lucide="sun"></i></div><p class="card-index">03</p><h3>Your beauty</h3><div class="card-answer"><p>Your beauty is not a condition to meet. It lives in expression, gentleness, presence, and all the ways your spirit makes room for joy. As for your beauty, even my words aren't enough to describe it.</p></div><button type="button">Read quietly <i data-lucide="plus"></i></button></article>
+				<article class="reassurance-card reveal" tabindex="0"><div class="card-symbol"><i data-lucide="heart-handshake"></i></div><p class="card-index">04</p><h3>Your feelings</h3><div class="card-answer"><p>Every feeling deserves patience and understanding. You do not need to explain, soften, or apologise for the way something affects you. I'll always love you unconditionally and listen to you.</p></div><button type="button">Read quietly <i data-lucide="plus"></i></button></article>
+			</div>
+		</section>
+
+		<section id="appreciation" class="appreciation section-pad" data-section="Appreciation">
+			<div class="section-heading reveal"><p class="eyebrow">The appreciation gallery</p><h2>Small truths about you.</h2></div>
+			<div class="appreciation-grid">
+				<button class="flip-card reveal" type="button" aria-label="Flip card: Things I love about you"><span class="flip-inner"><span class="flip-front"><span class="card-no">01</span><strong>Things I love about you</strong><small>Turn to reveal</small></span><span class="flip-back">The care in your voice, the way your eyes light up, and the courage it takes for you to keep being tender. I also love your strength and the love you have for your family and the family we hope to build together.</span></span></button>
+				<button class="flip-card reveal" type="button" aria-label="Flip card: Things you do not notice"><span class="flip-inner"><span class="flip-front"><span class="card-no">02</span><strong>Things you don't notice</strong><small>Turn to reveal</small></span><span class="flip-back">You make your family's days and mine better just by being yourself. I wake up thinking about you, and your family can count on you as a steady source of strength. Your presence means so much to us.</span></span></button>
+				<button class="flip-card reveal" type="button" aria-label="Flip card: Little things"><span class="flip-inner"><span class="flip-front"><span class="card-no">03</span><strong>Little things that make you special</strong><small>Turn to reveal</small></span><span class="flip-back">I love your expressions, unspoken kindnesses, familiar habits, and the thoughtful details you bring to moments others might miss. I love the way you make sure no one's efforts go unnoticed—and, of course, your gorgeous face.</span></span></button>
+				<button class="flip-card reveal" type="button" aria-label="Flip card: Unsaid appreciation"><span class="flip-inner"><span class="flip-front"><span class="card-no">04</span><strong>Things I appreciate but don't always say</strong><small>Turn to reveal</small></span><span class="flip-back">Your honesty, your patience, the effort behind your smiles, your wonderfully infectious enthusiasm, and the trust you offer so generously. Most of all, I appreciate your beautiful presence.</span></span></button>
+				<button class="flip-card reveal" type="button" aria-label="Flip card: Reasons for happiness"><span class="flip-inner"><span class="flip-front"><span class="card-no">05</span><strong>Reasons you deserve happiness</strong><small>Turn to reveal</small></span><span class="flip-back">Because you are human, not a task to complete. Because you have carried so much. Because happiness does not need to be earned. You deserve every bit of happiness in this whole freaking world, my baby!</span></span></button>
+				<button class="flip-card reveal" type="button" aria-label="Flip card: What makes you, you"><span class="flip-inner"><span class="flip-front"><span class="card-no">06</span><strong>Things that make you, you</strong><small>Turn to reveal</small></span><span class="flip-back">Every dream you have, every scar you carry, every laugh that belongs only to you, and every honest piece of your becoming. Your unshakable strength and the joy you bring to others are unmatched.</span></span></button>
+			</div>
+		</section>
+
+		<section id="universe" class="universe section-pad" data-section="Universe">
+			<canvas id="starfield" aria-hidden="true"></canvas>
+			<div class="section-heading universe-heading reveal"><p class="eyebrow">The universe of you</p><h2>Every part of you leaves a light.</h2><p>Touch a star to find one small truth.</p></div>
+			<div class="star-map" aria-label="Interactive infinity constellation">
+				<svg class="constellation-lines" aria-hidden="true"><path></path></svg>
+				<button class="star" style="--x:84%;--y:50%" data-message="Your presence changes the shape of a room, simply by being kind." aria-label="A star about your presence"><span></span></button>
+				<button class="star" style="--x:66%;--y:28%" data-message="The way you keep trying deserves to be seen and celebrated." aria-label="A star about your effort"><span></span></button>
+				<button class="star" style="--x:55%;--y:42%" data-message="You are allowed to take up space exactly as you are." aria-label="A star about taking space"><span></span></button>
+				<button class="star" style="--x:45%;--y:58%" data-message="Your feelings are real, important, and worthy of gentleness." aria-label="A star about your feelings"><span></span></button>
+				<button class="star" style="--x:16%;--y:50%" data-message="You never have to be easy, perfect, or endlessly strong to be loved." aria-label="A star about love"><span></span></button>
+				<button class="star" style="--x:34%;--y:28%" data-message="I see the beauty in the parts you think go unnoticed." aria-label="A star about beauty"><span></span></button>
+				<button class="star" style="--x:45%;--y:42%" data-message="You are becoming in all the right ways, even on slow days." aria-label="A star about becoming"><span></span></button>
+				<button class="star" style="--x:55%;--y:58%" data-message="Every moment with you feels like a warm home." aria-label="A star about feeling at home"><span></span></button>
+				<div class="star-message" role="status" aria-live="polite"></div>
+			</div>
+		</section>
+
+		<section id="open-when" class="open-when section-pad" data-section="Open when">
+			<div class="section-heading reveal"><p class="eyebrow">Open when...</p><h2>Words waiting for the moment you need them.</h2></div>
+			<div class="envelope-grid">
+				<button class="envelope-card reveal" type="button" data-envelope="sad"><span class="mini-envelope"><span class="mini-flap"></span><span class="wax">1</span></span><span>Open when you're sad</span></button>
+				<button class="envelope-card reveal" type="button" data-envelope="doubt"><span class="mini-envelope"><span class="mini-flap"></span><span class="wax">2</span></span><span>Open when you doubt yourself</span></button>
+				<button class="envelope-card reveal" type="button" data-envelope="miss"><span class="mini-envelope"><span class="mini-flap"></span><span class="wax">3</span></span><span>Open when you miss me</span></button>
+				<button class="envelope-card reveal" type="button" data-envelope="smile"><span class="mini-envelope"><span class="mini-flap"></span><span class="wax">4</span></span><span>Open when you need a smile</span></button>
+				<button class="envelope-card reveal" type="button" data-envelope="anytime"><span class="mini-envelope"><span class="mini-flap"></span><span class="wax">5</span></span><span>Open whenever you want</span></button>
+			</div>
+		</section>
+		<dialog class="letter-modal" aria-labelledby="modal-title"><button class="modal-close" type="button" aria-label="Close letter"><i data-lucide="x"></i></button><article class="modal-letter"><p class="letter-kicker">A LETTER FOR YOU</p><h3 id="modal-title"></h3><div class="modal-message"></div><p class="modal-signature">Always here. ♡</p></article></dialog>
+
+		<section class="hidden-surprises section-pad" aria-label="Hidden surprises">
+			<button class="secret-flower" type="button" aria-label="Discover a hidden message"><i data-lucide="flower-2"></i></button>
+			<div class="discovery-counter" aria-live="polite"><span>0</span> of 4 little discoveries found</div>
+		</section>
+
+		<section id="promise" class="promise" data-section="Promise">
+			<div class="promise-petal" aria-hidden="true"></div>
+			<div class="promise-heart" aria-hidden="true">♡</div>
+			<div class="promise-content reveal">
+				<p class="eyebrow">The final promise</p>
+				<h2>And if there's one thing I hope you carry with you after leaving this little place...</h2>
+				<p>It is that you never have to earn the right to feel loved, valued, or comfortable being yourself. Even on your hardest days, you have always been worthy of love and care. I hope this made your last day of 2026 memorable. I love you so much, Rish!</p>
+				<div class="promise-signature">Made with all the care in the world. ♡</div>
+				<button class="return-button" type="button">Return to the beginning <i data-lucide="arrow-up"></i></button>
+			</div>
+		</section>
+	</main>
+	<noscript><style>.loader{display:none}.entrance-content{opacity:1}</style></noscript>
+	<script src="js/main.js"></script>
+	<script src="js/navigation.js"></script>
+	<script src="js/animations.js"></script>
+	<script src="js/interactions.js"></script>
+	<script src="js/envelopes.js"></script>
+	<script src="js/stars.js"></script>
+</body>
+</html>
